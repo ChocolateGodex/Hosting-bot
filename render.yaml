@@ -1,0 +1,12 @@
+services:
+  - type: worker
+    name: telegram-bot-hosting
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: HOST_DATA_DIR
+        sync: false

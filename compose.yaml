@@ -1,0 +1,11 @@
+services:
+  hosting-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      HOST_DATA_DIR: ${HOST_DATA_DIR:?Set HOST_DATA_DIR to an absolute path in .env}
+    volumes:
+      - ${HOST_DATA_DIR:?Set HOST_DATA_DIR in .env}:/data
+      - /var/run/docker.sock:/var/run/docker.sock
